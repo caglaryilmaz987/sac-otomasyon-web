@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCms } from '../context/CmsContext';
-import { Phone, Mail, Menu, X, ChevronDown, Calculator, Settings } from 'lucide-react';
+import { Phone, Mail, Menu, X, ChevronDown, Calculator, Settings, MessageSquare } from 'lucide-react';
 
 export default function Navbar({ onOpenQuote }) {
   const { cms } = useCms();
