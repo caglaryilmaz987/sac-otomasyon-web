@@ -4,7 +4,31 @@ import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const CmsContext = createContext(null);
-const STORAGE_KEY = 'sac_cms_data_v2';
+const sanitizeCmsData = (raw) => {
+  if (!raw || typeof raw !== 'object') return DEFAULT_CMS;
+  const cleaned = structuredClone(raw);
+  
+  // Clean gallery images if they point to dead WordPress URLs
+  if (Array.isArray(cleaned.gallery)) {
+    cleaned.gallery = cleaned.gallery.map((sec, secIdx) => {
+      const defaultSec = DEFAULT_CMS.gallery[secIdx] || DEFAULT_CMS.gallery[0];
+      const validImages = (sec.images || []).map((img, imgIdx) => {
+        if (!img || typeof img !== 'string' || img.includes('wp-content/uploads')) {
+          return defaultSec.images[imgIdx % defaultSec.images.length] || '/assets/1.webp';
+        }
+        return img;
+      });
+      return { ...sec, images: validImages.length > 0 ? validImages : defaultSec.images };
+    });
+  }
+
+  // Clean company logo if dead
+  if (cleaned.company?.logo && cleaned.company.logo.includes('wp-content/uploads')) {
+    cleaned.company.logo = DEFAULT_CMS.company.logo;
+  }
+
+  return { ...DEFAULT_CMS, ...cleaned };
+};
 
 export function CmsProvider({ children }) {
   // 1. İlk yüklemede doğrudan localStorage'dan anında oku
@@ -13,7 +37,7 @@ export function CmsProvider({ children }) {
       const local = localStorage.getItem(STORAGE_KEY);
       if (local) {
         const parsed = JSON.parse(local);
-        return { ...DEFAULT_CMS, ...parsed };
+        return sanitizeCmsData(parsed);
       }
     } catch (e) {
       console.warn("LocalStorage initial read error:", e);
@@ -27,7 +51,7 @@ export function CmsProvider({ children }) {
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
           const parsed = JSON.parse(e.newValue);
-          setCms(prev => ({ ...prev, ...parsed }));
+          setCms(sanitizeCmsData(parsed));
         } catch (err) {
           console.warn("Storage sync parse error:", err);
         }
@@ -46,11 +70,11 @@ export function CmsProvider({ children }) {
         if (docSnap.exists()) {
           const data = docSnap.data();
           setCms(prev => {
-            const merged = { ...DEFAULT_CMS, ...prev, ...data };
+            const sanitized = sanitizeCmsData({ ...prev, ...data });
             try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
             } catch (e) {}
-            return merged;
+            return sanitized;
           });
         }
       } catch (err) {

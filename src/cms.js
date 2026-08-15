@@ -324,31 +324,25 @@ export const DEFAULT_CMS = {
       title: 'Pano Tasarım ve İmalatı',
       description: 'Endüstriyel otomasyon panoları, üretim süreçlerinin daha verimli, güvenli ve düzenli bir şekilde yönetilmesini sağlar. Firmamız, müşteri ihtiyaçlarına özel pano tasarımı ve imalatı yaparak, yüksek kaliteli ve güvenilir çözümler sunmaktadır.',
       images: [
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/a46d0ffd-8a53-46b9-b09e-023d5ee152dc.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/IMG_9475-scaled.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/IMG-20241004-WA0020.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/IMG-20241108-WA0062.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1731066198258.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1732715090175.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1732715089631.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733119497659.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733119497562.jpg"
+        "/assets/3.webp",
+        "/assets/1.webp",
+        "/assets/4.webp",
+        "/assets/2.webp",
+        "/assets/Resim2.png",
+        "/assets/proses-otomasyonu.png"
       ]
     },
     {
       id: 2,
-      title: 'Proses Otomasyonu',
+      title: 'Proses Otomasyonu & Saha Çalışmaları',
       description: 'Proses otomasyonu, üretim süreçlerini daha verimli, güvenli ve kontrol edilebilir hale getirir. Firmamız, modern otomasyon sistemleriyle enerji verimliliğini artırarak operasyonel maliyetleri düşürür. Sektörel ihtiyaçlarınıza özel çözümler sunuyoruz.',
       images: [
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733119497465.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1732715091013.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1732715090597.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733826161286.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733826161843.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1733826161930.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1738130289879.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1738130289417.jpg",
-        "https://sacotomasyon.com/wp-content/uploads/2025/02/1731572589028.jpg"
+        "/assets/otomotiv.png",
+        "/assets/kimya.png",
+        "/assets/ges.png",
+        "/assets/cimento.png",
+        "/assets/liman.png",
+        "/assets/medikal.png"
       ]
     }
   ],

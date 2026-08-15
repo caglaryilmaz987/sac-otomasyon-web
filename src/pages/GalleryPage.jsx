@@ -12,64 +12,69 @@ export default function GalleryPage() {
   return (
     <div className="page-enter min-h-screen">
       {/* Hero */}
-      <section className="relative py-28 bg-flow-dark overflow-hidden text-white">
+      <section className="relative pt-32 pb-20 sm:pt-36 sm:pb-28 bg-flow-dark overflow-hidden text-white">
         <SacWatermark theme="dark" opacity={0.05} />
         <div className="blob w-96 h-96 bg-cyan-600/20 -top-20 right-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5">
           <div className="pill bg-white/5 text-cyan-300 border-white/10 justify-center mx-auto w-fit">
             {cms.pageTitles?.gallery?.tag || "Proje Görselleri"}
           </div>
-          <h1 className="font-display text-5xl sm:text-6xl font-black">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black">
             {cms.pageTitles?.gallery?.title?.split(' ')[0] || "Sahadan"} <span className="text-gradient-white">{cms.pageTitles?.gallery?.title?.split(' ').slice(1).join(' ') || "Görseller"}</span>
           </h1>
-          <p className="text-cyan-200 text-lg max-w-2xl mx-auto">
+          <p className="text-cyan-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             {cms.pageTitles?.gallery?.desc || "Fabrika kabul testleri, pano montaj atölyemiz ve saha devreye alma çalışmalarımızdan kareler."}
           </p>
         </div>
       </section>
 
       {/* Gallery Sections */}
-      <section className="section-flow bg-slate-50 bg-cad-grid py-20 pb-28 space-y-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="section-flow bg-slate-50 bg-cad-grid py-14 sm:py-20 pb-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16 sm:space-y-24">
           
           {(cms.gallery || []).map((section, sectionIndex) => (
-            <div key={sectionIndex} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 reveal">
+            <div key={sectionIndex} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start reveal">
               
               {/* Left Side: Title and Description */}
-              <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-                <h2 className="font-display text-4xl font-black text-cyan-700 leading-tight">
-                  {section.title.split(' ').map((word, i) => (
-                    <React.Fragment key={i}>
-                      {word}{' '}
-                      {(i === 1) && <br className="hidden lg:block" />}
-                    </React.Fragment>
-                  ))}
+              <div className="lg:col-span-4 space-y-4 text-center lg:text-left bg-white/60 backdrop-blur-sm p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm">
+                <span className="inline-block px-3 py-1 rounded-lg bg-cyan-50 text-cyan-700 text-xs font-bold font-mono uppercase tracking-wider">
+                  Albüm #{sectionIndex + 1}
+                </span>
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-cyan-800 leading-tight">
+                  {section.title}
                 </h2>
-                <p className="text-slate-500 text-sm leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                   {section.description}
                 </p>
+                <div className="pt-2 text-xs font-bold text-slate-400 font-mono">
+                  {section.images?.length || 0} Fotoğraf
+                </div>
               </div>
 
-              {/* Right Side: Masonry Grid of Images */}
+              {/* Right Side: Responsive Grid of Images */}
               <div className="lg:col-span-8">
-                <div className="columns-2 md:columns-3 gap-4 space-y-4">
-                  {section.images.map((imgUrl, i) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+                  {(section.images || []).map((imgUrl, i) => (
                     <div
                       key={i}
                       onClick={() => setSelectedImage(imgUrl)}
-                      className="group cursor-pointer overflow-hidden relative rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 break-inside-avoid"
-                      style={{ transitionDelay: `${i * 0.05}s` }}
+                      className="group cursor-pointer overflow-hidden relative rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-200 aspect-[4/3] border border-slate-200/80"
+                      style={{ transitionDelay: `${i * 0.04}s` }}
                     >
                       <img 
                         src={imgUrl} 
                         alt={`${section.title} - ${i + 1}`} 
-                        className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-700" 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = '/assets/proses-otomasyonu.png';
+                        }}
                       />
                       
                       {/* Overlay on hover */}
                       <div className="absolute inset-0 bg-cyan-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
-                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                          <Eye className="w-4 h-4" /> İncele
+                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                          <Eye className="w-4 h-4" /> Büyüt
                         </span>
                       </div>
                     </div>
