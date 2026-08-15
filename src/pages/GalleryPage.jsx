@@ -51,15 +51,44 @@ export default function GalleryPage() {
                 </div>
               </div>
 
-              {/* Right Side: Responsive Grid of Images */}
+              {/* Right Side: Responsive Masonry on Desktop, Clean Grid on Mobile */}
               <div className="lg:col-span-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+                {/* Desktop Layout: Original Masonry Columns */}
+                <div className="hidden md:block columns-2 lg:columns-3 gap-4">
+                  {(section.images || []).map((imgUrl, i) => (
+                    <div
+                      key={i}
+                      onClick={() => setSelectedImage(imgUrl)}
+                      className="group cursor-pointer overflow-hidden relative rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-200 border border-slate-200/80 break-inside-avoid mb-4"
+                      style={{ transitionDelay: `${i * 0.04}s` }}
+                    >
+                      <img 
+                        src={imgUrl} 
+                        alt={`${section.title} - ${i + 1}`} 
+                        className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500 block" 
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = '/assets/proses-otomasyonu.png';
+                        }}
+                      />
+                      
+                      {/* Overlay on hover */}
+                      <div className="absolute inset-0 bg-cyan-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                          <Eye className="w-4 h-4" /> Büyüt
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Mobile Layout: Clean Grid with aspect-ratio cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:hidden">
                   {(section.images || []).map((imgUrl, i) => (
                     <div
                       key={i}
                       onClick={() => setSelectedImage(imgUrl)}
                       className="group cursor-pointer overflow-hidden relative rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 bg-slate-200 aspect-[4/3] border border-slate-200/80"
-                      style={{ transitionDelay: `${i * 0.04}s` }}
                     >
                       <img 
                         src={imgUrl} 
@@ -73,7 +102,7 @@ export default function GalleryPage() {
                       
                       {/* Overlay on hover */}
                       <div className="absolute inset-0 bg-cyan-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
-                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg">
                           <Eye className="w-4 h-4" /> Büyüt
                         </span>
                       </div>

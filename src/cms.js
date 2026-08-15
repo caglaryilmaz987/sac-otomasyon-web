@@ -277,7 +277,7 @@ export const DEFAULT_CMS = {
     { id: 4, name: "Kimya", icon: "FlaskConical", count: "55+ Proje", desc: "Ex-Proof sahalar, reaktör otomasyonu ve reçete yönetimi.", image: "/assets/kimya.png" },
     { id: 5, name: "GES", icon: "Sun", count: "65+ Proje", desc: "Güneş santrali SCADA, trafo izleme ve şebeke entegrasyonu.", image: "/assets/ges.png" },
     { id: 6, name: "Çimento", icon: "Building2", count: "45+ Proje", desc: "Döner fırın, kırıcı tesisleri ve S5-S7 PLC modernizasyonları.", image: "/assets/cimento.png" },
-    { id: 7, name: "Atık Su", icon: "Droplets", count: "50+ Proje", desc: "Arıtma tesisleri, terfi merkezleri ve uzaktan SCADA kontrolü.", image: "https://sacotomasyon.com/wp-content/uploads/2025/01/g66f392f1b9fa9dfb9f7338f75f10e4ec5a4003d4c46167f87f301225d80b55f20cea2351b9f6fda9d47bd0ea17c03b4342e0637f3ec8f1d453a97c657ff321ae_1280-7382931.jpg" }
+    { id: 7, name: "Atık Su", icon: "Droplets", count: "50+ Proje", desc: "Arıtma tesisleri, terfi merkezleri ve uzaktan SCADA kontrolü.", image: "/gallery/atiksu.jpg" }
   ],
 
   // About Features
@@ -324,25 +324,31 @@ export const DEFAULT_CMS = {
       title: 'Pano Tasarım ve İmalatı',
       description: 'Endüstriyel otomasyon panoları, üretim süreçlerinin daha verimli, güvenli ve düzenli bir şekilde yönetilmesini sağlar. Firmamız, müşteri ihtiyaçlarına özel pano tasarımı ve imalatı yaparak, yüksek kaliteli ve güvenilir çözümler sunmaktadır.',
       images: [
-        "/assets/3.webp",
-        "/assets/1.webp",
-        "/assets/4.webp",
-        "/assets/2.webp",
-        "/assets/Resim2.png",
-        "/assets/proses-otomasyonu.png"
+        "/gallery/pano-1.jpg",
+        "/gallery/pano-2.jpg",
+        "/gallery/pano-3.jpg",
+        "/gallery/pano-4.jpg",
+        "/gallery/pano-5.jpg",
+        "/gallery/pano-6.jpg",
+        "/gallery/pano-7.jpg",
+        "/gallery/pano-8.jpg",
+        "/gallery/pano-9.jpg"
       ]
     },
     {
       id: 2,
-      title: 'Proses Otomasyonu & Saha Çalışmaları',
+      title: 'Proses Otomasyonu',
       description: 'Proses otomasyonu, üretim süreçlerini daha verimli, güvenli ve kontrol edilebilir hale getirir. Firmamız, modern otomasyon sistemleriyle enerji verimliliğini artırarak operasyonel maliyetleri düşürür. Sektörel ihtiyaçlarınıza özel çözümler sunuyoruz.',
       images: [
-        "/assets/otomotiv.png",
-        "/assets/kimya.png",
-        "/assets/ges.png",
-        "/assets/cimento.png",
-        "/assets/liman.png",
-        "/assets/medikal.png"
+        "/gallery/proses-1.jpg",
+        "/gallery/proses-2.jpg",
+        "/gallery/proses-3.jpg",
+        "/gallery/proses-4.jpg",
+        "/gallery/proses-5.jpg",
+        "/gallery/proses-6.jpg",
+        "/gallery/proses-7.jpg",
+        "/gallery/proses-8.jpg",
+        "/gallery/proses-9.jpg"
       ]
     }
   ],

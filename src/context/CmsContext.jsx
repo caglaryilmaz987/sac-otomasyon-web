@@ -4,6 +4,8 @@ import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const CmsContext = createContext(null);
+const STORAGE_KEY = 'sac_cms_data_v4';
+
 const sanitizeCmsData = (raw) => {
   if (!raw || typeof raw !== 'object') return DEFAULT_CMS;
   const cleaned = structuredClone(raw);
