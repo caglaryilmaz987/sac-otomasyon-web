@@ -202,93 +202,148 @@ export default function Navbar({ onOpenQuote }) {
             </button>
           </div>
 
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2.5 rounded-xl border border-white/10 text-white hover:bg-white/10 transition-all cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Actions: WhatsApp quick icon + Hamburger */}
+          <div className="flex items-center gap-2 md:hidden">
+            <a
+              href={getWhatsappUrl(company.whatsapp, 'Merhaba, mobil siteniz üzerinden bilgi almak istiyorum.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center"
+              title="WhatsApp"
+            >
+              <MessageSquare className="w-4 h-4" />
+            </a>
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-2 rounded-xl border border-white/10 text-white hover:bg-white/10 transition-all cursor-pointer flex items-center justify-center"
+              aria-label="Menüyü Aç"
+            >
+              {mobileOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5 text-slate-200" />}
+            </button>
+          </div>
         </div>
-      {/* Mobile Drawer */}
+      </header>
+
+      {/* Mobile Drawer (Clean Fullscreen Modal) */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/98 backdrop-blur-2xl flex flex-col p-6 slide-down md:hidden overflow-y-auto">
-          <div className="flex items-center justify-between pb-6 border-b border-white/10">
+        <div className="fixed inset-0 z-50 bg-slate-950/98 backdrop-blur-2xl flex flex-col p-6 md:hidden overflow-y-auto animate-fadeIn">
+          {/* Header */}
+          <div className="flex items-center justify-between pb-5 border-b border-white/10">
             <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center">
               <img
                 src={company.logo || "/logos/sac-logo-official-badge.svg"}
                 alt={company.name || "SAC Endüstriyel Otomasyon"}
-                className="h-13 w-auto object-contain rounded-xl"
+                className="h-11 w-auto object-contain rounded-xl"
               />
             </Link>
-            <button onClick={() => setMobileOpen(false)} className="p-2 text-slate-400 hover:text-white">
-              <X className="w-6 h-6" />
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="p-2 rounded-xl bg-white/5 text-slate-300 hover:text-white border border-white/10 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="py-6 flex flex-col gap-2">
+          {/* Links */}
+          <div className="py-5 flex flex-col gap-1.5">
             {navLinks.map(l => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `block py-3 px-4 rounded-xl text-sm font-semibold transition-all ${
-                    isActive 
-                      ? 'bg-gradient-to-r from-cyan-500 to-sky-500 text-white shadow-md' 
-                      : 'text-slate-300 hover:bg-white/5 hover:text-cyan-400'
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
+              <div key={l.to} className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <NavLink
+                    to={l.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex-grow py-3 px-4 rounded-xl text-sm font-bold transition-all ${
+                        isActive 
+                          ? 'bg-gradient-to-r from-cyan-500 to-sky-500 text-slate-950 shadow-md font-black' 
+                          : 'text-slate-200 hover:bg-white/5 hover:text-cyan-400'
+                      }`
+                    }
+                  >
+                    {l.label}
+                  </NavLink>
+                  {l.hasDropdown && (
+                    <button
+                      type="button"
+                      onClick={() => setServicesOpen(!servicesOpen)}
+                      className="p-3 text-slate-400 hover:text-cyan-400 cursor-pointer"
+                    >
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${servicesOpen ? 'rotate-180 text-cyan-400' : ''}`} />
+                    </button>
+                  )}
+                </div>
+
+                {/* Mobile Submenu for Services */}
+                {l.hasDropdown && servicesOpen && (
+                  <div className="pl-4 pr-2 py-2 space-y-1 bg-slate-900/60 rounded-xl border border-white/5 my-1">
+                    {cms.services.slice(0, 6).map(s => (
+                      <Link
+                        key={s.id}
+                        to={`/hizmetler/${s.id}`}
+                        onClick={() => setMobileOpen(false)}
+                        className="block py-2 px-3 rounded-lg text-xs font-semibold text-slate-400 hover:text-cyan-300 hover:bg-white/5"
+                      >
+                        • {s.title}
+                      </Link>
+                    ))}
+                    <Link
+                      to="/hizmetler"
+                      onClick={() => setMobileOpen(false)}
+                      className="block py-2 px-3 text-xs font-bold text-cyan-400 hover:underline"
+                    >
+                      Tüm Hizmetleri İncele →
+                    </Link>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 
-          {/* Mobile Social Links */}
-          <div className="flex items-center justify-center gap-3 py-4 my-2 border-y border-white/10">
+          {/* Mobile Social Links Bar */}
+          <div className="grid grid-cols-3 gap-2 py-4 my-2 border-y border-white/10">
             <a
               href={getWhatsappUrl(company.whatsapp, 'Merhaba, otomasyon projemiz hakkında bilgi almak istiyoruz.')}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold"
             >
-              <span>WhatsApp</span>
+              <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
             </a>
             <a
               href={company.instagram || "https://instagram.com/sacotomasyon"}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 text-xs font-bold"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 text-xs font-bold"
             >
-              <span>Instagram</span>
+              Instagram
             </a>
             <a
               href={company.linkedin || "https://linkedin.com"}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold"
+              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold"
             >
-              <span>LinkedIn</span>
+              LinkedIn
             </a>
           </div>
 
-          <div className="mt-auto pt-4 flex flex-col gap-3">
+          {/* Mobile Bottom CTA */}
+          <div className="mt-auto pt-4 flex flex-col gap-2.5">
             <button
               onClick={() => { setMobileOpen(false); onOpenQuote(); }}
-              className="btn btn-primary w-full justify-center py-3.5 text-center rounded-xl font-bold"
+              className="btn btn-primary w-full justify-center py-3.5 text-center rounded-xl font-black text-sm shadow-lg shadow-cyan-500/20"
             >
-              Teklif Al
+              Hemen Teklif Al
             </button>
             <a
               href={`tel:${company.phone}`}
-              className="flex items-center justify-center gap-2 text-xs font-bold text-slate-300 py-3 rounded-xl bg-slate-900 border border-white/10"
+              className="flex items-center justify-center gap-2 text-xs font-bold text-slate-300 py-3 rounded-xl bg-slate-900 border border-white/10 hover:bg-slate-800"
             >
               <Phone className="w-4 h-4 text-cyan-400" /> {company.phone}
             </a>
           </div>
         </div>
       )}
-      </header>
     </>
   );
 }
