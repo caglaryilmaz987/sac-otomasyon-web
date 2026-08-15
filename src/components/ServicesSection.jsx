@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data';
 import { Cpu, Activity, Bot, Zap, RefreshCw, Box, Wrench, ArrowRight, Check, X, ChevronRight } from 'lucide-react';
+import sacLogoDark from '../assets/logos/sac-logo-dark.svg';
 
 const iconComponents = { Cpu, Activity, Bot, Zap, RefreshCw, Box, Wrench };
 
 const gradients = [
-  'from-indigo-500 to-violet-600',
-  'from-sky-500 to-indigo-600',
+  'from-cyan-500 to-sky-600',
+  'from-sky-500 to-cyan-600',
   'from-amber-500 to-orange-500',
   'from-emerald-500 to-teal-600',
   'from-purple-500 to-pink-600',
@@ -15,7 +16,7 @@ const gradients = [
 ];
 
 const lightBgs = [
-  'bg-indigo-50 border-indigo-100',
+  'bg-cyan-50 border-cyan-100',
   'bg-sky-50 border-sky-100',
   'bg-amber-50 border-amber-100',
   'bg-emerald-50 border-emerald-100',
@@ -30,13 +31,22 @@ export default function ServicesSection({ onSelectServiceForQuote }) {
   return (
     <section id="hizmetler" className="py-24 bg-white relative overflow-hidden">
       {/* Decorative blobs */}
-      <div className="blob w-96 h-96 bg-indigo-100 -top-24 -right-24" />
+      <div className="blob w-96 h-96 bg-cyan-100 -top-24 -right-24" />
       <div className="blob w-72 h-72 bg-purple-100 bottom-0 left-0" />
+
+      {/* SAC Brand Watermark */}
+      <div className="absolute bottom-0 left-0 pointer-events-none overflow-hidden">
+        <img
+          src={sacLogoDark}
+          alt=""
+          className="w-[45vw] max-w-[500px] h-auto object-contain -translate-x-1/4 translate-y-1/4 opacity-10"
+        />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <div className="pill bg-indigo-100 text-indigo-700 justify-center mx-auto w-fit">
+          <div className="pill bg-cyan-100 text-cyan-700 justify-center mx-auto w-fit">
             Mühendislik & Saha Hizmetleri
           </div>
           <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 reveal">
@@ -78,13 +88,13 @@ export default function ServicesSection({ onSelectServiceForQuote }) {
                 <div className="flex items-center justify-between pt-4 border-t border-white/70">
                   <button
                     onClick={() => setSelected(s)}
-                    className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-all group-hover:gap-2"
+                    className="text-sm font-semibold text-cyan-600 hover:text-cyan-800 flex items-center gap-1 transition-all group-hover:gap-2"
                   >
                     Detaylar <ChevronRight className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => onSelectServiceForQuote(s)}
-                    className="text-xs font-semibold text-slate-400 hover:text-indigo-600 transition-colors"
+                    className="text-xs font-semibold text-slate-400 hover:text-cyan-600 transition-colors"
                   >
                     Teklif Al →
                   </button>
@@ -110,7 +120,7 @@ export default function ServicesSection({ onSelectServiceForQuote }) {
               {React.createElement(iconComponents[selected.icon] || Cpu, { className: 'w-6 h-6 text-white' })}
             </div>
 
-            <span className="pill bg-indigo-100 text-indigo-700 mb-3 inline-flex">{selected.category}</span>
+            <span className="pill bg-cyan-100 text-cyan-700 mb-3 inline-flex">{selected.category}</span>
             <h3 className="font-heading text-2xl font-bold text-slate-900 mb-3">{selected.title}</h3>
             <p className="text-slate-600 text-sm leading-relaxed mb-6">{selected.fullDesc}</p>
 

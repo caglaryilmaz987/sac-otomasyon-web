@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { useCms } from '../context/CmsContext';
 import { Eye, X } from 'lucide-react';
+import SacWatermark from '../components/SacWatermark';
 
 export default function GalleryPage() {
   useScrollReveal();
@@ -11,31 +12,32 @@ export default function GalleryPage() {
   return (
     <div className="page-enter min-h-screen">
       {/* Hero */}
-      <section className="relative py-24 bg-flow-dark overflow-hidden text-white">
-        <div className="blob w-96 h-96 bg-indigo-600/20 -top-20 right-0" />
+      <section className="relative py-28 bg-flow-dark overflow-hidden text-white">
+        <SacWatermark theme="dark" opacity={0.05} />
+        <div className="blob w-96 h-96 bg-cyan-600/20 -top-20 right-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-5">
-          <div className="pill bg-white/5 text-indigo-300 border-white/10 justify-center mx-auto w-fit">
-            Proje Görselleri
+          <div className="pill bg-white/5 text-cyan-300 border-white/10 justify-center mx-auto w-fit">
+            {cms.pageTitles?.gallery?.tag || "Proje Görselleri"}
           </div>
           <h1 className="font-display text-5xl sm:text-6xl font-black">
-            Sahadan <span className="text-gradient-white">Görseller</span>
+            {cms.pageTitles?.gallery?.title?.split(' ')[0] || "Sahadan"} <span className="text-gradient-white">{cms.pageTitles?.gallery?.title?.split(' ').slice(1).join(' ') || "Görseller"}</span>
           </h1>
-          <p className="text-indigo-200 text-lg max-w-2xl mx-auto">
-            Fabrika kabul testleri, pano montaj atölyemiz ve saha devreye alma çalışmalarımızdan kareler.
+          <p className="text-cyan-200 text-lg max-w-2xl mx-auto">
+            {cms.pageTitles?.gallery?.desc || "Fabrika kabul testleri, pano montaj atölyemiz ve saha devreye alma çalışmalarımızdan kareler."}
           </p>
         </div>
       </section>
 
       {/* Gallery Sections */}
-      <section className="section-flow bg-white py-20 pb-28 space-y-28">
+      <section className="section-flow bg-slate-50 bg-cad-grid py-20 pb-28 space-y-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          {cms.gallery.map((section, sectionIndex) => (
+          {(cms.gallery || []).map((section, sectionIndex) => (
             <div key={sectionIndex} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-28 reveal">
               
               {/* Left Side: Title and Description */}
               <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-                <h2 className="font-display text-4xl font-black text-indigo-700 leading-tight">
+                <h2 className="font-display text-4xl font-black text-cyan-700 leading-tight">
                   {section.title.split(' ').map((word, i) => (
                     <React.Fragment key={i}>
                       {word}{' '}
@@ -50,26 +52,24 @@ export default function GalleryPage() {
 
               {/* Right Side: Masonry Grid of Images */}
               <div className="lg:col-span-8">
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <div className="columns-2 md:columns-3 gap-4 space-y-4">
                   {section.images.map((imgUrl, i) => (
                     <div
                       key={i}
                       onClick={() => setSelectedImage(imgUrl)}
-                      className="group cursor-pointer border border-slate-100 overflow-hidden relative"
+                      className="group cursor-pointer overflow-hidden relative rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 break-inside-avoid"
                       style={{ transitionDelay: `${i * 0.05}s` }}
                     >
-                      <div className="aspect-[4/3] w-full">
-                        <img 
-                          src={imgUrl} 
-                          alt={`${section.title} - ${i + 1}`} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                        />
-                      </div>
+                      <img 
+                        src={imgUrl} 
+                        alt={`${section.title} - ${i + 1}`} 
+                        className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-700" 
+                      />
                       
                       {/* Overlay on hover */}
-                      <div className="absolute inset-0 bg-indigo-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
-                        <span className="flex items-center gap-1 text-xs font-bold bg-indigo-600/80 px-3 py-1.5 rounded-full backdrop-blur-sm">
-                          <Eye className="w-4 h-4" /> Büyüt
+                      <div className="absolute inset-0 bg-cyan-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center text-white">
+                        <span className="flex items-center gap-1 text-xs font-bold bg-cyan-600/90 px-4 py-2 rounded-full backdrop-blur-md shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                          <Eye className="w-4 h-4" /> İncele
                         </span>
                       </div>
                     </div>

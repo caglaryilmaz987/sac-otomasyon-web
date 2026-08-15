@@ -10,12 +10,12 @@ export default function ContactSection() {
 
   return (
     <section id="iletisim" className="py-24 bg-white relative overflow-hidden">
-      <div className="blob w-96 h-96 bg-indigo-100 -top-20 -right-20" />
-      <div className="blob w-80 h-80 bg-violet-50 bottom-0 left-0" />
+      <div className="blob w-96 h-96 bg-cyan-100 -top-20 -right-20" />
+      <div className="blob w-80 h-80 bg-sky-50 bottom-0 left-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
-          <div className="pill bg-indigo-100 text-indigo-700 justify-center mx-auto w-fit">7/24 Kesintisiz İletişim</div>
+          <div className="pill bg-cyan-100 text-cyan-700 justify-center mx-auto w-fit">7/24 Kesintisiz İletişim</div>
           <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 reveal">
             Projeniz İçin <span className="gradient-text">Bizimle</span> Konuşun
           </h2>
@@ -30,7 +30,7 @@ export default function ContactSection() {
           <div className="lg:col-span-5 space-y-4 reveal-left">
             {/* Info cards */}
             {[
-              { Icon: Phone, label: 'Telefon', val: COMPANY_INFO.phone, href: `tel:${COMPANY_INFO.phone}`, color: 'from-indigo-500 to-violet-600' },
+              { Icon: Phone, label: 'Telefon', val: COMPANY_INFO.phone, href: `tel:${COMPANY_INFO.phone}`, color: 'from-cyan-500 to-sky-500' },
               { Icon: Mail, label: 'E-Posta', val: COMPANY_INFO.email, href: `mailto:${COMPANY_INFO.email}`, color: 'from-sky-500 to-blue-600' },
               { Icon: MapPin, label: 'Adres', val: COMPANY_INFO.address, href: COMPANY_INFO.mapsUrl, color: 'from-amber-500 to-orange-500' },
               { Icon: Clock, label: 'Çalışma Saatleri', val: 'Pzt–Cmt 08:30–18:30 | Saha Arıza: 7/24', href: null, color: 'from-emerald-500 to-teal-600' },
@@ -42,7 +42,7 @@ export default function ContactSection() {
                 <div>
                   <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-0.5">{item.label}</div>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-semibold text-slate-800 hover:text-indigo-600 transition-colors">{item.val}</a>
+                    <a href={item.href} className="text-sm font-semibold text-slate-800 hover:text-cyan-600 transition-colors">{item.val}</a>
                   ) : (
                     <div className="text-sm font-semibold text-slate-800">{item.val}</div>
                   )}
@@ -127,7 +127,7 @@ export default function ContactSection() {
         </div>
 
         {/* Map */}
-        <div className="mt-12 rounded-3xl overflow-hidden border-2 border-white shadow-2xl shadow-indigo-100 h-72 reveal">
+        <div className="mt-12 rounded-3xl overflow-hidden border-2 border-white shadow-2xl shadow-cyan-100 h-72 reveal">
           <iframe
             title="SAC Otomasyon Harita"
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12048.878772097097!2d29.2312!3d40.9856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cad3c52a0a200b%3A0x6b4f74d089150000!2sSancaktepe%2C%20%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000"

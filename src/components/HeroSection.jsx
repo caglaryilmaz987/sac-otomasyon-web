@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { STATS, COMPANY_INFO } from '../data';
+import { useCms } from '../context/CmsContext';
 import { ArrowRight, CheckCircle2, Award, Users, Clock, ChevronDown, Zap, Shield } from 'lucide-react';
+import sacLogoSvg from '../assets/logos/sac-logo-tech-dark.svg';
 
 function CountUp({ target, suffix = '' }) {
   const [count, setCount] = useState(0);
@@ -38,11 +40,22 @@ const iconMap = {
 };
 
 export default function HeroSection({ onOpenQuote }) {
+  const { cms } = useCms();
+
   return (
     <section className="relative min-h-[92vh] flex flex-col justify-center overflow-hidden hero-bg dot-grid">
+      
+      {/* Hero Watermark */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none overflow-hidden">
+        <img
+          src={sacLogoSvg}
+          alt=""
+          className="w-[90vw] sm:w-[70vw] md:w-[55vw] max-w-[750px] h-auto object-contain opacity-20"
+        />
+      </div>
 
       {/* Animated blobs */}
-      <div className="blob w-80 h-80 bg-indigo-300 top-0 right-0 opacity-30 animate-float" style={{animationDelay:'0s'}} />
+      <div className="blob w-80 h-80 bg-cyan-300 top-0 right-0 opacity-30 animate-float" style={{animationDelay:'0s'}} />
       <div className="blob w-96 h-96 bg-purple-300 bottom-0 left-0 opacity-25 animate-float" style={{animationDelay:'2s'}} />
       <div className="blob w-64 h-64 bg-pink-200 top-1/2 right-1/4 opacity-20 animate-float" style={{animationDelay:'1s'}} />
 
@@ -52,8 +65,8 @@ export default function HeroSection({ onOpenQuote }) {
           {/* LEFT: Copy */}
           <div className="space-y-7">
             {/* Pill badge */}
-            <div className="pill bg-indigo-100 text-indigo-700">
-              <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            <div className="pill bg-cyan-100 text-cyan-700">
+              <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
               SAC Endüstriyel Otomasyon & Mühendislik
             </div>
 
@@ -68,7 +81,7 @@ export default function HeroSection({ onOpenQuote }) {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button onClick={onOpenQuote} className="btn-primary text-base px-7 py-4 rounded-2xl shadow-xl shadow-indigo-200">
+              <button onClick={onOpenQuote} className="btn-primary text-base px-7 py-4 rounded-2xl shadow-xl shadow-cyan-200">
                 Ücretsiz Teklif Hesapla
                 <ArrowRight className="w-5 h-5" />
               </button>
@@ -88,7 +101,7 @@ export default function HeroSection({ onOpenQuote }) {
                 <span>7/24 Saha Desteği</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-slate-500">
-                <CheckCircle2 className="w-4 h-4 text-indigo-500" />
+                <CheckCircle2 className="w-4 h-4 text-cyan-500" />
                 <span>Siemens TIA Partner</span>
               </div>
             </div>
@@ -126,7 +139,7 @@ export default function HeroSection({ onOpenQuote }) {
 
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'PLC Yanıt', val: '1.2 ms', color: 'text-indigo-600' },
+                  { label: 'PLC Yanıt', val: '1.2 ms', color: 'text-cyan-600' },
                   { label: 'Arıza', val: '0', color: 'text-emerald-600' },
                   { label: 'Kapasite', val: '%94', color: 'text-amber-600' },
                 ].map(m => (
@@ -149,7 +162,7 @@ export default function HeroSection({ onOpenQuote }) {
 
             {/* Floating chip — bottom left */}
             <div className="glass-card absolute -bottom-6 -left-6 p-3.5 flex items-center gap-3 shadow-xl animate-float" style={{animationDelay:'1.5s'}}>
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold">🤖</div>
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-sky-600 flex items-center justify-center text-white font-bold">🤖</div>
               <div>
                 <div className="text-xs text-slate-400">Robot Entegrasyonu</div>
                 <div className="text-sm font-bold text-slate-800">KUKA / ABB / Fanuc</div>
@@ -162,7 +175,7 @@ export default function HeroSection({ onOpenQuote }) {
         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4">
           {STATS.map((stat, i) => {
             const Icon = iconMap[stat.icon];
-            const colors = ['bg-indigo-100 text-indigo-600','bg-amber-100 text-amber-600','bg-emerald-100 text-emerald-600','bg-sky-100 text-sky-600'];
+            const colors = ['bg-cyan-100 text-cyan-600','bg-amber-100 text-amber-600','bg-emerald-100 text-emerald-600','bg-sky-100 text-sky-600'];
             return (
               <div key={stat.id} className="glass-card p-5 text-center reveal" style={{transitionDelay:`${i*0.1}s`}}>
                 {Icon && (

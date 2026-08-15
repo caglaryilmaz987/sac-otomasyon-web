@@ -3,10 +3,11 @@ import { useCms } from '../context/CmsContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { CheckCircle2, Users, Award, Lightbulb, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SacWatermark from '../components/SacWatermark';
 
 const reasons = [
-  { title: 'Ekip', desc: 'Alanında uzman, deneyimli mühendis ve teknisyen kadrosu ile kaliteli hizmet.', icon: Users, color: 'from-indigo-500 to-violet-600' },
-  { title: 'Tecrübe', desc: 'Sektörde yılların birikimi ve tamamlanmış yüzlerce başarılı proje.', icon: Award, color: 'from-amber-500 to-orange-500' },
+  { title: 'Ekip', desc: 'Alanında uzman, deneyimli mühendis ve teknisyen kadrosu ile kaliteli hizmet.', icon: Users, color: 'from-cyan-500 to-sky-500' },
+  { title: 'Tecrübe', desc: 'Sektörde yılların birikimi ve tamamlanmış yüzlerce başarılı proje.', icon: Award, color: 'from-sky-400 to-cyan-500' },
   { title: 'İnovasyon', desc: 'Son teknolojiye dayalı, verimliliği artıran ve ihtiyaçlara uygun çözümler.', icon: Lightbulb, color: 'from-emerald-500 to-teal-500' },
   { title: 'Güvenilirlik', desc: 'Proje süreçlerinde şeffaflık ve zamanında teslim garantisi.', icon: ShieldCheck, color: 'from-sky-500 to-blue-600' },
 ];
@@ -20,18 +21,20 @@ export default function AboutPage() {
     <div className="page-enter min-h-screen">
       {/* Hero */}
       <section className="relative py-28 bg-flow-dark overflow-hidden">
-        <div className="blob w-96 h-96 bg-violet-600/25 top-0 right-0" />
-        <div className="blob w-64 h-64 bg-indigo-600/20 bottom-0 left-0" />
+        <SacWatermark theme="dark" opacity={0.05} />
+        <div className="blob w-96 h-96 bg-sky-600/25 top-0 right-0" />
+        <div className="blob w-64 h-64 bg-cyan-600/20 bottom-0 left-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-6">
-            <div className="pill bg-white/10 text-indigo-200 border border-white/20 w-fit">
-              Kurumsal Kimlik & Vizyon
+            <div className="pill bg-white/10 text-cyan-200 border border-white/20 w-fit">
+              {cms.pageTitles?.about?.tag || "Kurumsal Kimlik & Vizyon"}
             </div>
             <h1 className="font-display text-5xl sm:text-6xl font-black text-white leading-tight">
-              {about.title.split(',')[0]},<br />
-              <span className="text-gradient-white">{about.title.split(',').slice(1).join(',')}</span>
+              {cms.pageTitles?.about?.title || "Sağlam Adımlar, Çözüm Odaklı Hizmet"}
             </h1>
-            <p className="text-indigo-200 text-lg leading-relaxed">{about.body}</p>
+            <p className="text-cyan-200 text-lg leading-relaxed">
+              {cms.pageTitles?.about?.desc || about.body}
+            </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link to="/iletisim" className="btn btn-primary text-base px-7 py-4 rounded-2xl">
                 İletişime Geç <ArrowRight className="w-5 h-5" />
@@ -58,19 +61,19 @@ export default function AboutPage() {
       </section>
 
       {/* Features */}
-      <section className="section-flow section-flow-2 bg-white py-20 pb-28">
-        <div className="blob w-80 h-80 bg-indigo-50 -top-20 right-0" />
+      <section className="section-flow section-flow-2 bg-slate-50 bg-cad-grid py-24">
+        <div className="blob w-80 h-80 bg-cyan-50 -top-20 right-0" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-5 reveal-left">
               <h2 className="font-display text-3xl font-black text-slate-900">
-                Neden <span className="text-gradient">SAC Otomasyon</span>?
+                {cms.sectionTitles?.aboutFeatures?.tag || "Neden SAC Otomasyon?"}
               </h2>
               <p className="text-slate-500 leading-relaxed">
-                Sanayi tesislerinin elektrik ve otomasyon altyapısında yenilikçi ve güvenilir çözümler sunuyoruz. Kalite, iş güvenliği ve verimliliği bir arada getiriyoruz.
+                {cms.sectionTitles?.aboutFeatures?.desc || "Sanayi tesislerinin elektrik ve otomasyon altyapısında yenilikçi ve güvenilir çözümler sunuyoruz. Kalite, iş güvenliği ve verimliliği bir arada getiriyoruz."}
               </p>
               <div className="grid grid-cols-1 gap-3">
-                {about.features.map((f, i) => (
+                {(about?.features || []).map((f, i) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-slate-700 font-medium">
                     <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center flex-shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-white" />
@@ -102,7 +105,7 @@ export default function AboutPage() {
       <section className="section-flow section-flow-3 bg-flow-dark py-20">
         <div className="max-w-3xl mx-auto px-4 text-center space-y-6">
           <h2 className="font-display text-4xl font-black text-white reveal">Projeniz İçin Hazırız</h2>
-          <p className="text-indigo-200 reveal" style={{ transitionDelay: '0.1s' }}>
+          <p className="text-cyan-200 reveal" style={{ transitionDelay: '0.1s' }}>
             Uzman mühendis ekibimizle projenizi değerlendirin.
           </p>
           <div className="flex flex-wrap justify-center gap-4 reveal" style={{ transitionDelay: '0.2s' }}>

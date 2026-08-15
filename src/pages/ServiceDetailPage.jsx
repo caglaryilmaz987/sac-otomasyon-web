@@ -3,12 +3,13 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { useCms } from '../context/CmsContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { Cpu, Activity, Bot, Zap, RefreshCw, Box, Wrench, Check, ArrowLeft, ArrowRight, Calculator } from 'lucide-react';
+import SacWatermark from '../components/SacWatermark';
 
 const iconMap = { Cpu, Activity, Bot, Zap, RefreshCw, Box, Wrench };
 const gradients = [
-  'from-indigo-500 to-violet-600','from-sky-500 to-indigo-500',
-  'from-amber-500 to-orange-500','from-emerald-500 to-teal-500',
-  'from-purple-500 to-pink-500','from-cyan-500 to-blue-500','from-rose-500 to-pink-600'
+  'from-cyan-500 to-teal-500','from-sky-500 to-blue-500',
+  'from-emerald-500 to-teal-500','from-teal-500 to-cyan-500',
+  'from-sky-500 to-cyan-500','from-emerald-500 to-green-500','from-cyan-500 to-sky-500'
 ];
 
 export default function ServiceDetailPage({ onOpenQuote }) {
@@ -28,6 +29,7 @@ export default function ServiceDetailPage({ onOpenQuote }) {
     <div className="page-enter min-h-screen">
       {/* Hero */}
       <section className={`relative py-28 bg-gradient-to-br ${grad} overflow-hidden`}>
+        <SacWatermark theme="dark" opacity={0.06} />
         <div className="blob w-96 h-96 bg-white/10 -top-20 right-0" />
         <div className="blob w-64 h-64 bg-white/10 bottom-0 left-20" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -56,7 +58,7 @@ export default function ServiceDetailPage({ onOpenQuote }) {
       </section>
 
       {/* Content */}
-      <section className="section-flow section-flow-2 bg-white py-20">
+      <section className="section-flow section-flow-2 bg-slate-50 bg-cad-grid py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Main content */}
@@ -102,20 +104,20 @@ export default function ServiceDetailPage({ onOpenQuote }) {
                     <Link
                       key={rs.id}
                       to={`/hizmetler/${rs.id}`}
-                      className="flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50 transition-colors group"
+                      className="flex items-center justify-between p-3 rounded-xl hover:bg-cyan-50 transition-colors group"
                     >
-                      <span className="text-sm font-semibold text-slate-700 group-hover:text-indigo-700">{rs.title}</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-500" />
+                      <span className="text-sm font-semibold text-slate-700 group-hover:text-cyan-700">{rs.title}</span>
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-cyan-500" />
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 p-6 text-white">
+              <div className="rounded-2xl bg-gradient-to-br from-cyan-600 to-sky-700 p-6 text-white">
                 <div className="text-2xl mb-2">📞</div>
                 <h3 className="font-display font-bold mb-2">Uzman Desteği</h3>
-                <p className="text-indigo-100 text-sm mb-4">Teknik ekibimiz sorularınız için hazır.</p>
-                <a href={`tel:${cms.company.phone}`} className="btn bg-white text-indigo-700 font-bold btn-sm w-full justify-center rounded-xl">
+                <p className="text-cyan-100 text-sm mb-4">Teknik ekibimiz sorularınız için hazır.</p>
+                <a href={`tel:${cms.company.phone}`} className="btn bg-white text-cyan-700 font-bold btn-sm w-full justify-center rounded-xl">
                   {cms.company.phone}
                 </a>
               </div>

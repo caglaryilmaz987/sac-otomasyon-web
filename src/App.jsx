@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { CmsProvider } from './context/CmsContext';
+import { CmsProvider, useCms } from './context/CmsContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuoteCalculator from './components/QuoteCalculator';
@@ -17,6 +17,7 @@ function AppShell() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteService, setQuoteService] = useState(null);
   const location = useLocation();
+  const { cms } = useCms();
 
   const isAdmin = location.pathname.startsWith('/admin');
 
@@ -34,10 +35,10 @@ function AppShell() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen relative">
       <Navbar onOpenQuote={() => openQuote()} />
 
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Routes>
           <Route path="/" element={<HomePage onOpenQuote={openQuote} />} />
           <Route path="/hizmetler" element={<ServicesPage />} />

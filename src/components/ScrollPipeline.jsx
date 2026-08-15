@@ -83,30 +83,30 @@ export default function ScrollPipeline() {
       <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 flex flex-col justify-between py-12 h-full">
         {/* Node 1: Stats */}
         <div className={`w-8 h-8 rounded-full border-4 flex items-center justify-center transition-all duration-500 bg-white ${
-          activeNode >= 1 ? 'border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
+          activeNode >= 1 ? 'border-cyan-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
         }`}>
-          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 1 ? 'bg-indigo-500 animate-pulse' : 'bg-slate-300'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 1 ? 'bg-cyan-500 animate-pulse' : 'bg-slate-300'}`} />
         </div>
 
         {/* Node 2: Services */}
         <div className={`w-8 h-8 rounded-full border-4 flex items-center justify-center transition-all duration-500 bg-white ${
-          activeNode >= 2 ? 'border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
+          activeNode >= 2 ? 'border-cyan-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
         }`}>
-          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 2 ? 'bg-indigo-500 animate-pulse' : 'bg-slate-300'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 2 ? 'bg-cyan-500 animate-pulse' : 'bg-slate-300'}`} />
         </div>
 
         {/* Node 3: Projects */}
         <div className={`w-8 h-8 rounded-full border-4 flex items-center justify-center transition-all duration-500 bg-white ${
-          activeNode >= 3 ? 'border-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
+          activeNode >= 3 ? 'border-cyan-500 shadow-[0_0_15px_rgba(99,102,241,0.6)] scale-110' : 'border-slate-200'
         }`}>
-          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 3 ? 'bg-indigo-500 animate-pulse' : 'bg-slate-300'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 3 ? 'bg-cyan-500 animate-pulse' : 'bg-slate-300'}`} />
         </div>
 
         {/* Node 4: Sectors */}
         <div className={`w-8 h-8 rounded-full border-4 flex items-center justify-center transition-all duration-500 bg-white ${
-          activeNode >= 4 ? 'border-indigo-600 shadow-[0_0_15px_rgba(79,70,229,0.6)] scale-110' : 'border-slate-200'
+          activeNode >= 4 ? 'border-cyan-600 shadow-[0_0_15px_rgba(79,70,229,0.6)] scale-110' : 'border-slate-200'
         }`}>
-          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 4 ? 'bg-indigo-600 animate-pulse' : 'bg-slate-300'}`} />
+          <div className={`w-2.5 h-2.5 rounded-full transition-colors duration-500 ${activeNode >= 4 ? 'bg-cyan-600 animate-pulse' : 'bg-slate-300'}`} />
         </div>
 
         {/* Node 5: CTA */}

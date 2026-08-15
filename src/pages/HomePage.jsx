@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useCms } from '../context/CmsContext';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import ScrollPipeline from '../components/ScrollPipeline';
+import SacWatermark from '../components/SacWatermark';
 import {
   ArrowRight, CheckCircle2, Award, Users, Clock,
   ChevronDown, Shield, Zap, Cpu, Activity, Bot,
@@ -63,20 +64,19 @@ function LiveScadaPanel() {
     <div className="glass-dark rounded-3xl p-6 border border-white/10 shadow-2xl relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute -right-16 -top-16 w-36 h-36 bg-cyan-500/20 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-indigo-500/20 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -left-16 -bottom-16 w-36 h-36 bg-cyan-500/20 rounded-full blur-2xl pointer-events-none" />
 
       {/* Screen Header */}
-      <div className="flex items-center justify-between mb-5 border-b border-white/5 pb-3">
-        <div className="flex items-center gap-2">
-          <div className="flex gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+      <div className="flex items-center justify-between mb-5 border-b border-white/10 pb-3">
+        <div className="flex items-center gap-2.5">
+          {/* Mini SAC Emblem */}
+          <div className="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center">
+            <span className="text-[10px] font-black text-cyan-300 font-mono">SAC</span>
           </div>
-          <span className="text-[10px] text-indigo-200/50 font-mono tracking-wider ml-1">SAC-SCADA-SYSTEM_v4.2</span>
+          <span className="text-[11px] text-white font-mono font-bold tracking-wider">SAC-SCADA_OS v4.2</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[9px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" /> ONLINE
+        <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/15 px-2.5 py-1 rounded-md border border-emerald-500/30">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" /> AKTİF HAT
         </div>
       </div>
 
@@ -84,10 +84,10 @@ function LiveScadaPanel() {
       <div className="grid grid-cols-2 gap-4 mb-5">
         {/* Metric 1 */}
         <div className="bg-white/5 rounded-xl p-3 border border-white/5 flex flex-col justify-between">
-          <span className="text-[10px] text-indigo-200/50 font-semibold">SICAKLIK</span>
+          <span className="text-[10px] text-cyan-200/50 font-semibold">SICAKLIK</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xl font-bold font-mono text-cyan-400">{cpuTemp}</span>
-            <span className="text-xs text-indigo-300">°C</span>
+            <span className="text-xs text-cyan-300">°C</span>
           </div>
           {/* Sparkline simulation */}
           <div className="h-6 flex items-end gap-0.5 mt-2 overflow-hidden">
@@ -103,10 +103,10 @@ function LiveScadaPanel() {
 
         {/* Metric 2 */}
         <div className="bg-white/5 rounded-xl p-3 border border-white/5 flex flex-col justify-between">
-          <span className="text-[10px] text-indigo-200/50 font-semibold">DEBİ HIZI</span>
+          <span className="text-[10px] text-cyan-200/50 font-semibold">DEBİ HIZI</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xl font-bold font-mono text-emerald-400">{flowRate}</span>
-            <span className="text-xs text-indigo-300">m³/s</span>
+            <span className="text-xs text-cyan-300">m³/s</span>
           </div>
           {/* Sparkline simulation */}
           <div className="h-6 flex items-end gap-0.5 mt-2 overflow-hidden">
@@ -122,8 +122,8 @@ function LiveScadaPanel() {
       </div>
 
       {/* Animated Flow Diagram */}
-      <div className="bg-white/5 border border-white/5 rounded-xl p-4 mb-4 font-mono text-[9px] text-indigo-200/80 space-y-3">
-        <div className="flex items-center justify-between text-indigo-200/40 border-b border-white/5 pb-1 text-[8px] font-bold">
+      <div className="bg-white/5 border border-white/5 rounded-xl p-4 mb-4 font-mono text-[9px] text-cyan-200/80 space-y-3">
+        <div className="flex items-center justify-between text-cyan-200/40 border-b border-white/5 pb-1 text-[8px] font-bold">
           <span>SAHA HATLARI</span>
           <span>DURUM</span>
         </div>
@@ -131,10 +131,10 @@ function LiveScadaPanel() {
           {['HAT A: Konveyör Grubu', 'HAT B: Paketleme Hücresi', 'HAT C: Robotik Paletleme', 'HAT D: Dozajlama Tankı'].map((label, idx) => (
             <div key={idx} className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${activeNodes[idx] ? 'bg-emerald-400' : 'bg-rose-500'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${activeNodes[idx] ? 'bg-emerald-400' : 'bg-slate-500'}`} />
                 {label}
               </span>
-              <span className={activeNodes[idx] ? 'text-emerald-400 font-bold' : 'text-rose-400'}>
+              <span className={activeNodes[idx] ? 'text-emerald-400 font-bold' : 'text-slate-400'}>
                 {activeNodes[idx] ? 'RUN' : 'STOP'}
               </span>
             </div>
@@ -146,15 +146,15 @@ function LiveScadaPanel() {
       <div className="grid grid-cols-3 gap-2 border-t border-white/5 pt-4 text-center">
         <div>
           <div className="text-xs font-bold text-white font-mono">{oee}%</div>
-          <div className="text-[8px] text-indigo-200/40">OEE ORANI</div>
+          <div className="text-[8px] text-cyan-200/40">OEE ORANI</div>
         </div>
         <div>
           <div className="text-xs font-bold text-cyan-400 font-mono">{uptime}%</div>
-          <div className="text-[8px] text-indigo-200/40">UPTIME</div>
+          <div className="text-[8px] text-cyan-200/40">UPTIME</div>
         </div>
         <div>
           <div className="text-xs font-bold text-emerald-400 font-mono">0</div>
-          <div className="text-[8px] text-indigo-200/40">KRİTİK HATA</div>
+          <div className="text-[8px] text-cyan-200/40">KRİTİK HATA</div>
         </div>
       </div>
     </div>
@@ -175,8 +175,16 @@ export default function HomePage({ onOpenQuote }) {
          ================================================ */}
       <section className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-flow-dark text-white">
         {/* Ambient background animations */}
-        <div className="blob w-[600px] h-[600px] bg-indigo-600/20 top-[-10%] left-[-10%] float" />
-        <div className="blob w-[500px] h-[500px] bg-cyan-600/15 bottom-[-10%] right-[-10%] float" style={{ animationDelay: '2s' }} />
+        <div className="blob w-[600px] h-[600px] bg-cyan-600/20 top-[-10%] left-[-10%] float" />
+        <div className="blob w-[500px] h-[500px] bg-emerald-600/15 bottom-[-10%] right-[-10%] float" style={{ animationDelay: '2s' }} />
+
+        {/* Hero Background Image from CMS */}
+        {hero.heroImage && (
+          <div className="absolute inset-0 z-0 opacity-20 overflow-hidden pointer-events-none">
+            <img src={hero.heroImage} alt="SAC Automation Hero" className="w-full h-full object-cover mix-blend-luminosity" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/60" />
+          </div>
+        )}
 
         {/* Tech Grid Background overlay */}
         <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -187,12 +195,15 @@ export default function HomePage({ onOpenQuote }) {
           backgroundSize: '40px 40px'
         }} />
 
+        {/* Hero Watermark Logo - Perfectly Centered, Proportional & Subtle */}
+        <SacWatermark theme="dark" opacity={0.05} />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-32 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           {/* Hero text */}
           <div className="lg:col-span-7 space-y-8">
-            <div className="pill bg-white/5 text-indigo-300 border-white/10 w-fit">
+            <div className="pill bg-cyan-500/10 text-cyan-300 border-cyan-500/30 w-fit backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              {cms.company.shortName} • Endüstriyel Çözümler
+              SAC Endüstriyel Otomasyon Mühendisliği
             </div>
             
             <h1 className="font-display text-5xl sm:text-6xl xl:text-7xl font-black leading-[1.08] tracking-tight">
@@ -210,7 +221,7 @@ export default function HomePage({ onOpenQuote }) {
             <div className="flex flex-wrap gap-4 pt-2">
               <button
                 onClick={() => onOpenQuote()}
-                className="btn btn-primary text-base px-8 py-4 rounded-2xl shadow-xl shadow-indigo-900/40"
+                className="btn btn-primary text-base px-8 py-4 rounded-2xl shadow-xl shadow-cyan-900/40"
               >
                 {hero.ctaLabel} <ArrowRight className="w-5 h-5" />
               </button>
@@ -250,16 +261,24 @@ export default function HomePage({ onOpenQuote }) {
         {/* ================================================
             STATS — Elegant glass floating row
            ================================================ */}
-        <section id="stats-section" className="section-flow bg-white py-16">
+        <section id="stats-section" className="section-flow bg-white bg-cad-grid py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16 flex flex-col items-center gap-3">
+              <span className="inline-block text-xs font-mono tracking-widest uppercase text-cyan-500 font-bold bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">
+                {cms.sectionTitles?.stats?.tag || "Gücümüz"}
+              </span>
+              <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 leading-tight">
+                {cms.sectionTitles?.stats?.title || "Rakamlarla Biz"}
+              </h2>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {stats.map((stat, i) => {
                 const Icon = iconMap[stat.icon] || Award;
                 const colors = [
-                  'bg-indigo-50 border-indigo-100 text-indigo-600',
-                  'bg-violet-50 border-violet-100 text-violet-600',
                   'bg-cyan-50 border-cyan-100 text-cyan-600',
-                  'bg-emerald-50 border-emerald-100 text-emerald-600'
+                  'bg-sky-50 border-sky-100 text-sky-600',
+                  'bg-emerald-50 border-emerald-100 text-emerald-600',
+                  'bg-teal-50 border-teal-100 text-teal-600'
                 ];
                 return (
                   <div 
@@ -286,9 +305,13 @@ export default function HomePage({ onOpenQuote }) {
            ================================================ */}
         <section className="relative z-20 bg-slate-900 pb-20 pt-16 border-y border-slate-800 shadow-2xl">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="text-center mb-16">
-              <span className="inline-block mb-3 text-xs font-mono tracking-widest uppercase text-indigo-400 font-bold bg-indigo-500/10 px-4 py-1.5 rounded-full border border-indigo-500/20">Ortak Altyapı Standartları</span>
-              <h3 className="font-display font-black text-5xl sm:text-6xl text-white">Entegre Çalıştığımız <span className="text-gradient">Markalar & Ortaklar</span></h3>
+            <div className="text-center mb-16 flex flex-col items-center gap-4">
+              <span className="inline-block text-xs font-mono tracking-widest uppercase text-cyan-400 font-bold bg-cyan-500/10 px-4 py-1.5 rounded-full border border-cyan-500/20">
+                {cms.sectionTitles?.brands?.tag || "Ortak Altyapı Standartları"}
+              </span>
+              <h3 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
+                {cms.sectionTitles?.brands?.title || "Entegre Çalıştığımız Markalar & Ortaklar"}
+              </h3>
             </div>
             
             <div className="overflow-hidden w-full relative">
@@ -315,10 +338,10 @@ export default function HomePage({ onOpenQuote }) {
         {/* ================================================
             SERVICES — Clean minimalist card presentation
            ================================================ */}
-        <section id="services-section" className="section-flow bg-flow-1 py-28">
+        <section id="services-section" className="section-flow bg-slate-50 bg-cad-grid py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <div className="pill bg-indigo-50 text-indigo-700 border-indigo-200 mx-auto">
+              <div className="pill bg-cyan-50 text-cyan-700 border-cyan-200 mx-auto">
                 Uzmanlık Alanlarımız
               </div>
               <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 leading-tight reveal">
@@ -332,6 +355,15 @@ export default function HomePage({ onOpenQuote }) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {services.map((s, i) => {
                 const Icon = iconMap[s.icon] || Cpu;
+                const cardColors = [
+                  { gradient: 'from-cyan-500 to-teal-500', bg: 'bg-cyan-50', text: 'text-cyan-600', border: 'border-cyan-100' },
+                  { gradient: 'from-sky-500 to-blue-500', bg: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-100' },
+                  { gradient: 'from-emerald-500 to-teal-500', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-100' },
+                  { gradient: 'from-teal-500 to-cyan-500', bg: 'bg-teal-50', text: 'text-teal-600', border: 'border-teal-100' },
+                  { gradient: 'from-sky-500 to-cyan-500', bg: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-100' },
+                  { gradient: 'from-emerald-500 to-green-500', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-100' },
+                ];
+                const c = cardColors[i % cardColors.length];
                 return (
                   <Link
                     key={s.id}
@@ -341,11 +373,11 @@ export default function HomePage({ onOpenQuote }) {
                   >
                     <div>
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white shadow-md">
+                        <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white shadow-md`}>
                           <Icon className="w-6 h-6" />
                         </div>
                         {s.badge && (
-                          <span className="pill text-[9px] font-bold py-1 px-3 bg-indigo-50 text-indigo-600 border-indigo-100">
+                          <span className={`pill text-[9px] font-bold py-1 px-3 ${c.bg} ${c.text} ${c.border}`}>
                             {s.badge}
                           </span>
                         )}
@@ -357,7 +389,7 @@ export default function HomePage({ onOpenQuote }) {
                         {s.shortDesc}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 mt-4">
+                    <div className={`flex items-center gap-2 text-xs font-bold ${c.text} mt-4`}>
                       Detaylı İncele <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </div>
                   </Link>
@@ -370,10 +402,10 @@ export default function HomePage({ onOpenQuote }) {
         {/* ================================================
             PROJECTS — Highly polished photo cards
            ================================================ */}
-        <section id="projects-section" className="section-flow bg-flow-3 py-28">
+        <section id="projects-section" className="section-flow bg-white bg-cad-grid py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <div className="pill bg-violet-50 text-violet-700 border-violet-200 mx-auto">
+              <div className="pill bg-sky-50 text-sky-700 border-sky-200 mx-auto">
                 Saha Referansları
               </div>
               <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 leading-tight reveal">
@@ -398,7 +430,7 @@ export default function HomePage({ onOpenQuote }) {
                       className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 pill bg-white/90 text-indigo-700 border-none font-bold text-[9px] shadow-sm">
+                    <span className="absolute top-4 left-4 pill bg-white/90 text-cyan-700 border-none font-bold text-[9px] shadow-sm">
                       {p.sector}
                     </span>
                     <span className="absolute bottom-4 right-4 text-white text-xs font-mono font-bold bg-slate-900/60 px-2 py-0.5 rounded">
@@ -418,7 +450,7 @@ export default function HomePage({ onOpenQuote }) {
                     
                     <div className="flex flex-wrap gap-1 mt-4">
                       {p.tags.slice(0, 3).map((t, ti) => (
-                        <span key={ti} className="text-[10px] font-bold bg-indigo-50/80 text-indigo-600 px-2 py-1 rounded-md">
+                        <span key={ti} className="text-[10px] font-bold bg-sky-50/80 text-sky-600 px-2 py-1 rounded-md">
                           {t}
                         </span>
                       ))}
@@ -439,14 +471,14 @@ export default function HomePage({ onOpenQuote }) {
         {/* ================================================
             SECTORS — Grid of activities
            ================================================ */}
-        <section id="sectors-section" className="section-flow bg-flow-2 py-28">
+        <section id="sectors-section" className="section-flow bg-slate-50 bg-cad-grid py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <div className="pill bg-cyan-50 text-cyan-700 border-cyan-200 mx-auto">
+              <div className="pill bg-emerald-50 text-emerald-700 border-emerald-200 mx-auto">
                 SEKTÖRLER
               </div>
               <h2 className="font-display text-4xl sm:text-5xl font-black text-slate-900 leading-tight reveal">
-                Faaliyet Gösterdiğimiz <span className="text-gradient">Saha Alanları</span>
+                Faaliyet Gösterdiğimiz <span className="text-gradient-emerald">Saha Alanları</span>
               </h2>
             </div>
 
@@ -470,7 +502,7 @@ export default function HomePage({ onOpenQuote }) {
                     {s.desc}
                   </p>
                   
-                  <div className="text-indigo-600 font-bold text-[9px] uppercase tracking-wider mt-auto pt-2 border-t border-slate-50">
+                  <div className="text-emerald-600 font-bold text-[9px] uppercase tracking-wider mt-auto pt-2 border-t border-slate-50">
                     {s.count}
                   </div>
                 </div>
@@ -482,32 +514,44 @@ export default function HomePage({ onOpenQuote }) {
         {/* ================================================
             CTA / ABOUT SECTION — High-impact kurumsal CTA
            ================================================ */}
-        <section id="cta-section" className="section-flow bg-flow-dark py-28 text-white">
+        <section id="cta-section" className="section-flow bg-flow-dark py-28 text-white relative overflow-hidden">
+          {/* Centered SAC Watermark in dark CTA */}
+          <SacWatermark theme="dark" opacity={0.05} />
           <div className="max-w-4xl mx-auto px-4 text-center space-y-8 relative z-10">
-            <div className="pill bg-white/5 text-indigo-300 border-white/10 mx-auto">
-              Neden Biz?
+            <div className="pill bg-white/5 text-cyan-300 border-white/10 mx-auto">
+              {cms.sectionTitles?.aboutFeatures?.tag || "Neden Biz?"}
             </div>
             
             <h2 className="font-display text-4xl sm:text-5xl font-black leading-tight reveal">
-              {about.title.split(',')[0]}, <span className="text-gradient-white">{about.title.split(',').slice(1).join(',')}</span>
+              {about.title}
             </h2>
             
             <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mx-auto reveal" style={{ transitionDelay: '0.1s' }}>
-              {about.body}
+              {cms.sectionTitles?.aboutFeatures?.desc || about.body}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 reveal" style={{ transitionDelay: '0.2s' }}>
-              {about.features.map((f, i) => (
-                <div key={i} className="glass-dark rounded-2xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 border border-white/5 text-center sm:text-left hover:border-white/20 transition-all hover:-translate-y-1">
-                  <div className="w-32 h-32 rounded-2xl bg-white/5 flex items-center justify-center shrink-0 p-4">
-                    <img src={f.image} alt={f.title} className="w-full h-full object-contain hover:scale-110 transition-transform duration-500" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 reveal" style={{ transitionDelay: '0.2s' }}>
+              {about.features.map((f, i) => {
+                const icons = [Users, Award, Zap, Shield];
+                const IconComponent = icons[i % icons.length];
+                const colors = [
+                  'from-cyan-500 to-sky-500',
+                  'from-sky-500 to-blue-600',
+                  'from-emerald-500 to-teal-500',
+                  'from-teal-500 to-cyan-600'
+                ];
+                return (
+                  <div key={i} className="glass-dark rounded-2xl p-6 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10 text-center sm:text-left hover:border-cyan-500/40 transition-all hover:-translate-y-1 group">
+                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${colors[i % colors.length]} flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform duration-300`}>
+                      <IconComponent className="w-8 h-8 text-white" />
+                    </div>
+                    <div className="pt-1">
+                      <h3 className="text-lg font-display font-bold text-white mb-1.5 group-hover:text-cyan-300 transition-colors">{f.title}</h3>
+                      <p className="text-xs text-slate-300 leading-relaxed">{f.desc}</p>
+                    </div>
                   </div>
-                  <div className="pt-2">
-                    <h3 className="text-base font-bold text-white mb-1">{f.title}</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">{f.desc}</p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="flex flex-wrap justify-center gap-4 pt-6 reveal" style={{ transitionDelay: '0.3s' }}>

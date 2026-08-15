@@ -1,9 +1,10 @@
 import React from 'react';
 import { Users, Award, Lightbulb, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import sacLogoDark from '../assets/logos/sac-logo-dark.svg';
 
 const reasons = [
-  { title: 'Uzman Mühendis Kadrosu', desc: 'Sertifikalı, 15+ yıl tecrübeli mühendis ve teknisyen ekibi.', icon: Users, color: 'from-indigo-500 to-violet-600' },
-  { title: 'Yüzlerce Başarılı Proje', desc: 'Türkiye genelinde tamamlanmış 450+ saha projesi birikimi.', icon: Award, color: 'from-amber-500 to-orange-500' },
+  { title: 'Uzman Mühendis Kadrosu', desc: 'Sertifikalı, 15+ yıl tecrübeli mühendis ve teknisyen ekibi.', icon: Users, color: 'from-cyan-500 to-sky-600' },
+  { title: 'Yüzlerce Başarılı Proje', desc: 'Türkiye genelinde tamamlanmış 450+ saha projesi birikimi.', icon: Award, color: 'from-sky-400 to-cyan-500' },
   { title: 'Endüstri 4.0 Teknolojisi', desc: 'IoT, SCADA ve bulut tabanlı sistemlerle geleceğe hazırlık.', icon: Lightbulb, color: 'from-emerald-500 to-teal-600' },
   { title: 'Zamanında & Güvenilir', desc: 'Şeffaf proje yönetimi ve sıfır duruş garantili teslim anlayışı.', icon: ShieldCheck, color: 'from-sky-500 to-blue-600' },
 ];
@@ -19,15 +20,24 @@ const checks = [
 
 export default function AboutSection() {
   return (
-    <section id="hakkimizda" className="py-24 bg-gradient-to-b from-indigo-50 to-white relative overflow-hidden">
-      <div className="blob w-80 h-80 bg-violet-100 top-0 left-0 opacity-40" />
+    <section id="hakkimizda" className="py-24 bg-gradient-to-b from-cyan-50 to-white relative overflow-hidden">
+      <div className="blob w-80 h-80 bg-sky-100 top-0 left-0 opacity-40" />
+
+      {/* SAC Brand Watermark */}
+      <div className="absolute top-0 right-0 pointer-events-none overflow-hidden">
+        <img
+          src={sacLogoDark}
+          alt=""
+          className="w-[45vw] max-w-[500px] h-auto object-contain translate-x-1/4 -translate-y-1/4 opacity-10"
+        />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           {/* Left */}
           <div className="lg:col-span-6 space-y-6 reveal-left">
-            <div className="pill bg-indigo-100 text-indigo-700 w-fit">Neden SAC Otomasyon?</div>
+            <div className="pill bg-cyan-100 text-cyan-700 w-fit">Neden SAC Otomasyon?</div>
             <h2 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
               Sağlam Adımlar,<br />
               <span className="gradient-text">Çözüm Odaklı</span> Hizmet

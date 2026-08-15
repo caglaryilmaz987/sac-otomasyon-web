@@ -16,8 +16,8 @@ export default function ProjectGallery() {
   }), [sector, query]);
 
   return (
-    <section id="projeler" className="py-24 bg-gradient-to-b from-slate-50 to-indigo-50 relative overflow-hidden">
-      <div className="blob w-80 h-80 bg-violet-100 top-0 right-0" />
+    <section id="projeler" className="py-24 bg-gradient-to-b from-slate-50 to-cyan-50 relative overflow-hidden">
+      <div className="blob w-80 h-80 bg-sky-100 top-0 right-0" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
@@ -42,8 +42,8 @@ export default function ProjectGallery() {
                 onClick={() => setSector(c)}
                 className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   sector === c
-                    ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-200'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:border-indigo-300 hover:text-indigo-600'
+                    ? 'bg-gradient-to-r from-cyan-500 to-sky-600 text-white shadow-md shadow-cyan-200'
+                    : 'bg-white border border-slate-200 text-slate-600 hover:border-cyan-300 hover:text-cyan-600'
                 }`}
               >
                 {c}
@@ -79,7 +79,7 @@ export default function ProjectGallery() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
-                  <span className="absolute top-3 left-3 pill bg-white/90 text-indigo-700">
+                  <span className="absolute top-3 left-3 pill bg-white/90 text-cyan-700">
                     {p.sector}
                   </span>
                   <div className="absolute bottom-3 left-3 right-3 flex justify-between text-white text-xs font-medium">
@@ -89,13 +89,13 @@ export default function ProjectGallery() {
                 </div>
 
                 <div className="p-5">
-                  <h3 className="font-heading font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                  <h3 className="font-heading font-bold text-slate-900 mb-2 group-hover:text-cyan-600 transition-colors line-clamp-2">
                     {p.title}
                   </h3>
                   <p className="text-slate-500 text-xs leading-relaxed line-clamp-2 mb-4">{p.desc}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.map((t, ti) => (
-                      <span key={ti} className="text-[10px] font-semibold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-md">
+                      <span key={ti} className="text-[10px] font-semibold bg-cyan-50 text-cyan-600 px-2 py-0.5 rounded-md">
                         {t}
                       </span>
                     ))}
@@ -108,7 +108,7 @@ export default function ProjectGallery() {
           <div className="text-center py-16 glass-card">
             <Filter className="w-8 h-8 text-slate-300 mx-auto mb-2" />
             <p className="text-slate-400">Sonuç bulunamadı.</p>
-            <button onClick={() => { setSector('Tümü'); setQuery(''); }} className="mt-2 text-sm text-indigo-500 hover:underline cursor-pointer">
+            <button onClick={() => { setSector('Tümü'); setQuery(''); }} className="mt-2 text-sm text-cyan-500 hover:underline cursor-pointer">
               Filtreleri Temizle
             </button>
           </div>
@@ -128,14 +128,14 @@ export default function ProjectGallery() {
             <div className="rounded-xl overflow-hidden mb-5 h-52">
               <img src={modal.image} alt={modal.title} className="w-full h-full object-cover" />
             </div>
-            <div className="flex gap-2 text-xs text-indigo-500 font-mono mb-2">
+            <div className="flex gap-2 text-xs text-cyan-500 font-mono mb-2">
               <span>{modal.sector}</span> • <span>{modal.location}</span> • <span>{modal.year}</span>
             </div>
             <h3 className="font-heading text-xl font-bold text-slate-900 mb-3">{modal.title}</h3>
             <p className="text-slate-600 text-sm leading-relaxed mb-4">{modal.desc}</p>
             <div className="flex flex-wrap gap-2">
               {modal.tags.map((t, i) => (
-                <span key={i} className="text-xs font-semibold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-lg">{t}</span>
+                <span key={i} className="text-xs font-semibold bg-cyan-50 text-cyan-600 px-3 py-1 rounded-lg">{t}</span>
               ))}
             </div>
           </div>

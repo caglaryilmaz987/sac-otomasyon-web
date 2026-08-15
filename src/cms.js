@@ -3,18 +3,67 @@
 // ===================================================
 
 export const DEFAULT_CMS = {
+  // Page Hero Titles
+  pageTitles: {
+    home: { tag: "Otomasyon & Mühendislik", title: "Geleceğin Fabrikalarını Bugünden İnşa Ediyoruz", desc: "Endüstri 4.0 standartlarında tam kapsamlı otomasyon çözümleri." },
+    about: { tag: "Kurumsal Kimlik & Vizyon", title: "Sağlam Adımlar, Çözüm Odaklı Hizmet", desc: "Elektrik ve otomasyon sistemlerinde yenilikçi çözümler sunuyoruz. Geleceğin teknolojisini bugünden keşfedin!" },
+    services: { tag: "Mühendislik & Saha Hizmetleri", title: "Uçtan Uca Otomasyon Çözümleri", desc: "Tasarımdan devreye almaya, PLC yazılımından saha kablajına kadar tüm adımlar tek çatı altında." },
+    projects: { tag: "Referans Projeler", title: "Tamamlanan Saha Projelerimiz", desc: "Türkiye genelinde 450+ başarılı saha projesi. Sektöre göre filtreleyin." },
+    gallery: { tag: "Proje Görselleri", title: "Sahadan Görseller", desc: "Fabrika kabul testleri, pano montaj atölyemiz ve saha devreye alma çalışmalarımızdan kareler." },
+    contact: { tag: "İletişime Geçin", title: "Bize Ulaşın", desc: "Projeleriniz için uzman mühendis kadromuzdan ücretsiz keşif ve teklif alın." }
+  },
+
+  // Inner Section Titles
+  sectionTitles: {
+    stats: { tag: "Gücümüz", title: "Rakamlarla Biz" },
+    brands: { tag: "Ortak Altyapı Standartları", title: "Entegre Çalıştığımız Markalar & Ortaklar" },
+    sectors: { tag: "Endüstriyel Kapsam", title: "Hizmet Verdiğimiz Başlıca Sektörler" },
+    services: { tag: "Mühendislik Yetkinlikleri", title: "Uzmanlık Alanlarımız" },
+    aboutFeatures: { tag: "Neden SAC Otomasyon?", desc: "Sanayi tesislerinin elektrik ve otomasyon altyapısında yenilikçi ve güvenilir çözümler sunuyoruz." }
+  },
+
   // Company Info
   company: {
     name: "SAC Endüstriyel Otomasyon Sanayi ve Ticaret Ltd. Şti.",
     shortName: "Sac Otomasyon",
     tagline: "Endüstriyel Süreçleriniz İçin Mühendislik ve Otomasyon Çözümleri",
     phone: "+90 (216) 755 34 81",
-    whatsapp: "905369055099",
     email: "info@sacotomasyon.com",
     address: "Abdurrahmangazi Mah. Güzelbahçe Sk. No:3/B, 34785 Sancaktepe / İstanbul",
     linkedin: "https://www.linkedin.com/company/sac-end%C3%BCstriyel-otomasyon-sanayi-ve-ticaret-ltd-%C5%9Fti/",
+    instagram: "https://instagram.com/sacotomasyon",
+    whatsapp: "https://wa.me/905439403512",
     mapsUrl: "https://maps.google.com/?q=Sancaktepe+Istanbul",
-    logo: "/assets/SacLogo.svg", 
+    workingHours: "Pzt–Cmt 08:30–18:30 | Saha: 7/24",
+    logo: "/logos/sac-logo-official-badge.svg", 
+  },
+
+  // Navigation Links (Header / Navbar Menu)
+  navLinks: [
+    { id: '1', label: 'Anasayfa', to: '/' },
+    { id: '2', label: 'Hizmetler', to: '/hizmetler', hasDropdown: true },
+    { id: '3', label: 'Projeler', to: '/projeler' },
+    { id: '4', label: 'Galeri', to: '/galeri' },
+    { id: '5', label: 'Hakkımızda', to: '/hakkimizda' },
+    { id: '6', label: 'İletişim', to: '/iletisim' },
+  ],
+
+  // CTA Proposal Banner (Global / Home bottom)
+  ctaBanner: {
+    tag: "Hemen İletişime Geçin",
+    title: "Projenizi Birlikte Hayata Geçirelim",
+    desc: "Teknik ekibimiz projenizi incelemek ve en uygun mühendislik çözümünü sunmak için hazır. 24 saat içinde detaylı teklif alın.",
+    primaryBtn: "Hemen Teklif Al",
+    secondaryBtn: "0216 755 34 81",
+  },
+
+  // Footer Details
+  footer: {
+    aboutText: "Makine, proses ve robotik otomasyon sistemlerinde ileri mühendislik, EPLAN projelendirme ve 7/24 saha devreye alma hizmetleri sunan endüstriyel çözüm ortağınız.",
+    workingHours: "Pzt - Cmt: 08:30 - 18:30",
+    emergencySupport: "7/24 Saha & Acil Mühendislik Desteği",
+    copyright: "© 2026 SAC Endüstriyel Otomasyon San. ve Tic. Ltd. Şti. Tüm hakları saklıdır.",
+    badges: ["Safety SIL3", "Siemens TIA", "KUKA Robotics", "EPLAN P8"]
   },
 
   // Hero Section
@@ -29,8 +78,8 @@ export const DEFAULT_CMS = {
   // Stats
   stats: [
     { id: 1, label: "Memnun Müşteri", value: "50", suffix: "+", icon: "Users", color: "emerald" },
-    { id: 2, label: "Senelik Tecrübe", value: "12", suffix: "", icon: "Award", color: "amber" },
-    { id: 3, label: "Tamamlanan Proje", value: "500", suffix: "+", icon: "CheckCircle2", color: "indigo" },
+    { id: 2, label: "Senelik Tecrübe", value: "12", suffix: "", icon: "Award", color: "sky" },
+    { id: 3, label: "Tamamlanan Proje", value: "500", suffix: "+", icon: "CheckCircle2", color: "cyan" },
   ],
 
   // Services
@@ -40,7 +89,7 @@ export const DEFAULT_CMS = {
       title: "Makine Otomasyonu",
       icon: "Cpu",
       badge: "Popüler",
-      color: "indigo",
+      color: "cyan",
       shortDesc: "Makine otomasyonu çözümlerimizle üretim kapasitenizi artırırken maliyetleri düşürün, güvenli ve hızlı süreçlere geçiş yapın.",
       fullDesc: "Makine otomasyonu çözümlerimizle üretim kapasitenizi maksimuma çıkarırken arıza oranlarını düşürüyoruz. Siemens, Omron, Schneider ve Delta PLC sistemleri ile donatılmış yüksek hızlı paketleme, kesim, montaj ve dolum makineleri geliştiriyoruz.",
       features: [
@@ -74,7 +123,7 @@ export const DEFAULT_CMS = {
       title: "Robotik Sistemler",
       icon: "Bot",
       badge: "Yüksek Hassasiyet",
-      color: "amber",
+      color: "sky",
       shortDesc: "Robotik çözümlerimizle hassasiyet ve hız kazanarak iş güvenliğini artırın, üretim süreçlerinizi optimize edin.",
       fullDesc: "KUKA, ABB, Fanuc and Yaskawa robotik kollarını üretim hatlarınıza entegre ediyoruz. Kamera / Vision sistemleri ile hatalı ürün eleme ve yüksek hızlı robotik paletleme çözümleri sunuyoruz.",
       features: [
@@ -108,7 +157,7 @@ export const DEFAULT_CMS = {
       title: "S5-S7 / PLC Modernizasyonu",
       icon: "RefreshCw",
       badge: "Uzmanlık",
-      color: "purple",
+      color: "teal",
       shortDesc: "Eski Siemens SIMATIC S5 veya miadını doldurmuş PLC'lerin S7-1200 / S7-1500'e dönüşümü.",
       fullDesc: "Yedek parçası bulunmayan eski Siemens SIMATIC S5 ve S7-300/400 sistemlerini, duruş süresi yaşatmadan güncel S7-1500 ve TIA Portal mimarisine dönüştürüyoruz.",
       features: [
@@ -231,10 +280,8 @@ export const DEFAULT_CMS = {
     { id: 7, name: "Atık Su", icon: "Droplets", count: "50+ Proje", desc: "Arıtma tesisleri, terfi merkezleri ve uzaktan SCADA kontrolü.", image: "https://sacotomasyon.com/wp-content/uploads/2025/01/g66f392f1b9fa9dfb9f7338f75f10e4ec5a4003d4c46167f87f301225d80b55f20cea2351b9f6fda9d47bd0ea17c03b4342e0637f3ec8f1d453a97c657ff321ae_1280-7382931.jpg" }
   ],
 
-  // About
+  // About Features
   about: {
-    title: "Sağlam Adımlar, Çözüm Odaklı Hizmet",
-    body: "Elektrik ve otomasyon sistemlerinde yenilikçi çözümler sunuyoruz. Müşterilerimizin ihtiyaçlarına özel tasarımlar yaparak, kalite ve güvenilirliği bir araya getiriyoruz. Geleceğin teknolojisini bugünden keşfedin!",
     features: [
       {
         title: "Ekip",
@@ -304,28 +351,22 @@ export const DEFAULT_CMS = {
         "https://sacotomasyon.com/wp-content/uploads/2025/02/1731572589028.jpg"
       ]
     }
-  ]
+  ],
+
+  // Quote / Teklif Al Options
+  quoteOptions: {
+    scales: [
+      { id: 'small', label: 'Tek Makine / Küçük', desc: '1-2 PLC/HMI, Standart Montaj', factor: 1, duration: '2-3 Hafta' },
+      { id: 'medium', label: 'Orta Boy Üretim Hattı', desc: 'Çoklu Servo, Merkezi HMI', factor: 2.2, duration: '4-6 Hafta' },
+      { id: 'large', label: 'Tüm Tesis Entegrasyonu', desc: 'SCADA, DCS, Robotik & Tam Kablaj', factor: 4.5, duration: '8-12 Hafta' },
+    ],
+    extras: [
+      { id: 'scada', label: 'SCADA & Web Uzaktan İzleme', cost: 15000 },
+      { id: 'eplan', label: 'EPLAN Pro Panel 3D Çizim', cost: 10000 },
+      { id: 'safety', label: 'Safety SIL3 İş Güvenliği', cost: 20000 },
+      { id: 'support', label: '1 Yıllık 7/24 Destek Anlaşması', cost: 25000 },
+    ]
+  }
 };
 
-const STORAGE_KEY = 'sac_cms_data_v5'; // Increment to force reload new local asset path configs
 
-export function loadCms() {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      return { ...DEFAULT_CMS, ...JSON.parse(stored) };
-    }
-  } catch {}
-  return DEFAULT_CMS;
-}
-
-export function saveCms(data) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch {}
-}
-
-export function resetCms() {
-  localStorage.removeItem(STORAGE_KEY);
-  return DEFAULT_CMS;
-}
