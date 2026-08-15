@@ -47,6 +47,8 @@ function AppShell() {
           <Route path="/galeri" element={<GalleryPage />} />
           <Route path="/hakkimizda" element={<AboutPage />} />
           <Route path="/iletisim" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="*" element={<HomePage onOpenQuote={openQuote} />} />
         </Routes>
       </main>
 
