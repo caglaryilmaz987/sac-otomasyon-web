@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { CmsProvider, useCms } from './context/CmsContext';
+import { CmsProvider } from './context/CmsContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuoteCalculator from './components/QuoteCalculator';
@@ -13,31 +13,18 @@ import ContactPage from './pages/ContactPage';
 import AdminPage from './pages/AdminPage';
 import GalleryPage from './pages/GalleryPage';
 
-function AppShell() {
+function MainLayout() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteService, setQuoteService] = useState(null);
-  const location = useLocation();
-  const { cms } = useCms();
-
-  const isAdmin = location.pathname.startsWith('/admin');
 
   const openQuote = (service = null) => {
     setQuoteService(service);
     setQuoteOpen(true);
   };
 
-  if (isAdmin) {
-    return (
-      <CmsWrapper>
-        <AdminPage />
-      </CmsWrapper>
-    );
-  }
-
   return (
     <div className="flex flex-col min-h-screen relative">
       <Navbar onOpenQuote={() => openQuote()} />
-
       <main className="flex-1 relative z-10">
         <Routes>
           <Route path="/" element={<HomePage onOpenQuote={openQuote} />} />
@@ -47,13 +34,10 @@ function AppShell() {
           <Route path="/galeri" element={<GalleryPage />} />
           <Route path="/hakkimizda" element={<AboutPage />} />
           <Route path="/iletisim" element={<ContactPage />} />
-          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage onOpenQuote={openQuote} />} />
         </Routes>
       </main>
-
       <Footer />
-
       <QuoteCalculator
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}
@@ -63,17 +47,17 @@ function AppShell() {
   );
 }
 
-function CmsWrapper({ children }) {
-  return children;
-}
-
 export default function App() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith('/admin');
+
   return (
     <CmsProvider>
-      <Routes>
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="/*" element={<AppShell />} />
-      </Routes>
+      {isAdmin ? (
+        <AdminPage />
+      ) : (
+        <MainLayout />
+      )}
     </CmsProvider>
   );
 }
